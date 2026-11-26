@@ -1,0 +1,73 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> h3-scene-studio@1.5.1 test
+> node --test tests/*.test.mjs
+
+✔ same content with different filename reuses source tags without CLI; assigns scene and Picture (12.421563ms)
+✔ auto upload retains exclusions, manual selections and fixed scenes; duplicate does not replace stable ID (12.271819ms)
+✔ new unmatched image runs automatic analysis; same filename with different bytes does not reuse tags (115.297966ms)
+✔ prompt-only uploads remain outside generation; unlimited source list is retained (3.327581ms)
+✔ duration grid covers exact requested time, and short tails are redistributed (1.600402ms)
+✔ map 1 images through IMAGE output 0, original graph unchanged (3.315534ms)
+✔ map 2 images through IMAGE output 0, original graph unchanged (0.966988ms)
+✔ map 5 images through IMAGE output 0, original graph unchanged (2.217249ms)
+✔ map 9 images through IMAGE output 0, original graph unchanged (0.412273ms)
+✔ FL2VA clears stale keyframes and applies last frame only to its scene (1.058835ms)
+✔ reject audio-to-VAE connection before submission (0.536248ms)
+✔ reject conditioning-to-image connection (0.192377ms)
+✔ audio wired independently of VAE, no implicit FL2VA fallback (0.688824ms)
+✔ SRT crossing clip boundaries retains exact text (0.774382ms)
+✔ missing Picture references fail instead of silently retargeting (0.269541ms)
+✔ invalid API graph and duplicate IDs rejected (0.363401ms)
+✔ audio filenames and local URLs validated (0.524581ms)
+✔ contradictory rendered lyric instructions are blocked (0.993839ms)
+✔ no downstream route to selected video saver is rejected (0.310422ms)
+✔ prompt mapping must actually feed the H3 prompt input (0.82696ms)
+✔ large Cookie no longer causes 431; JSON APIs, writes and CSRF still work (76.290425ms)
+✔ malformed HTTP is still rejected and the server remains available (6.502455ms)
+✔ HTTP batch executes sequentially, uses actual extracted last frame, writes SRT and blocks CSRF (4323.906211ms)
+✔ one AI action with generation-only images and blank story tags and assigns A/B scenes (178.613473ms)
+✔ one AI action promotes prompt-only references without manual tagging or copying (141.080944ms)
+✔ identical source/generation content uses generation stable ID and respects local Picture order (142.625256ms)
+✔ invalid AI Picture target is automatically repaired in the same action (188.160714ms)
+✔ AI local reference order is used even when catalog order and unrelated tags differ (0.738389ms)
+✔ cached identical tags are reused inside AI composition without another image analysis (71.709681ms)
+✔ AI over-limit proposal is repaired automatically; all uploaded source materials are retained (259.248798ms)
+✔ planning accepts 1,000 image IDs independently of generation refs (4.555177ms)
+✔ analysis preserves stable IDs and manual metadata; uncertainty remains review (0.883815ms)
+✔ automatic scene reflection promotes only relevant images and keeps catalogs independent (1.691126ms)
+✔ auto reflection keeps manual/excluded/locked references and locked prompt bindings (0.630528ms)
+✔ over-limit scene keeps all candidates and requires review; unknown image IDs fail (1.029983ms)
+✔ uncertain image does not enter an automatic scene set (0.24874ms)
+✔ 13 images analyze in three bounded calls then generate scenes with no image attachments (346.790241ms)
+✔ regenerating prompts retains existing scene IDs and locked manual selections even if AI renames them (146.932781ms)
+✔ empty planning library creates no image analysis requests or generation fallback (0.320747ms)
+✔ mock Codex reads stdin, attached images and schema, then returns normalized JSON (184.819406ms)
+✔ child process cancellation terminates long-running command (33.508793ms)
+✔ cancel interrupts only this applications currently running prompt (50.929507ms)
+✔ A/B scenes send only selected character and matching place, never character-only scene matches (5.854952ms)
+✔ manual exclusion survives auto selection; manual readd clears it (0.480095ms)
+✔ manual additions and locked scene survive bulk auto selection; reset is explicit (0.330001ms)
+✔ reorder keeps Picture bound to stable identity; removed/deleted targets block generation (0.455728ms)
+✔ JSON roundtrip restores ordering, manual exclusions, lock, inheritance, tags, and picture IDs (1.644467ms)
+✔ new scenes default inheritance OFF; migration preserves old ON and requires review (0.314849ms)
+✔ place/character change requires acknowledgement tied to current tags (0.293036ms)
+✔ zero refs never falls back to stale loader; OFF has no previous frame; unsupported graph branch fails (0.778429ms)
+✔ missing metadata never selects all images; prompt edit does not change selection (0.631199ms)
+✔ over-limit is an error without truncation and global bible is not copied into managed scene (0.915442ms)
+✔ native type rules accept MatchType in both directions, wildcard unions and combo outputs (1.134959ms)
+✔ provided Veda UI imports with switch paths and linked widgets intact; seed controls are not inputs (12.759715ms)
+✔ provided Veda patches separate scenes, retains model/steps switches and sparse attention; no stale pictures (8.375241ms)
+✔ true concrete mismatch, missing nodes and invalid output slots still fail (1.503547ms)
+✔ reroutes and unambiguous bypasses resolve; unknown UI widget layouts require API export (0.513434ms)
+✔ metadata identifies alternative video saver with filename_prefix (4.931458ms)
+✔ HTTP imports supplied UI and executes two independent scene requests with MatchType nodes (1149.16848ms)
+✔ linked resolution signatures compare values and dependencies rather than node IDs (1.08847ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 60
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4425.151257

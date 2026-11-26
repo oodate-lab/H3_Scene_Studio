@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "mode": "anime",
+  "title": "ふぐ提灯の夜",
+  "continuityBible": "Japanese 2D animation. A small round white pufferfish character with tiny fins and a short tail. Warm amber harbor lamps, blue evening sky, constant character proportions. The camera stays on the sea-facing side of the pier. No dialogue in this example.",
+  "segments": [
+    {
+      "id": "clip_01",
+      "durationSeconds": 5,
+      "synopsis": "漁港の灯りの下へやってくる",
+      "transition": "cut",
+      "prompt": "subject_definitions:\n<Subject 1> is the character shown in <Picture 1>; preserve its exact proportions, colors and costume.\nsummary:\n[reference generation] <Subject 1> approaches a softly lit harbor lantern.\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - retain the reference appearance and proportions.\ndetailed_description:\nJapanese 2D animation with restrained linework and warm evening lighting. [Shot 1] A medium-wide shot shows <Subject 1> taking two small steps along the wooden pier toward a hanging lantern at frame right. The camera tracks right slowly, keeping the sea on the left. The character stops beneath the lantern, looks up and raises its right fin halfway. Finish with the character in the right third of the frame and its right fin half-raised. No fade or closing cut. No on-screen text.\noverall_soundscape:\nSmall waves touch the pier supports. The lantern fitting creaks softly in the breeze.\nnon_diegetic_music:\nN/A",
+      "endState": "Right fin half-raised, gaze directed at the lantern, camera at eye level; maintain this pose into the next scene."
+    },
+    {
+      "id": "clip_02",
+      "durationSeconds": 5,
+      "synopsis": "提灯へひれを伸ばす",
+      "transition": "inherit",
+      "prompt": "[Shot 1] Continue directly from the preceding frame. The small round character stands beneath the lantern in the right third of the frame with its right fin half-raised. It gradually raises the fin to touch the lantern's lower rim. The lantern sways by a few centimeters, and the character looks pleased. The camera remains at eye level and slowly pushes in with small amplitude. Preserve the warm amber light on the character and the blue sea to frame left. End with the fin resting against the lantern. Natural waves and a faint creak, no dialogue, no music, no on-screen text.",
+      "endState": "Fin resting gently on the lower rim of the lantern; the lantern settles."
+    }
+  ]
+}

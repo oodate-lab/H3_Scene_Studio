@@ -1,0 +1,13 @@
+{
+  "name": "h3-scene-studio",
+  "version": "1.5.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

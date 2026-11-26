@@ -1,0 +1,1 @@
+PASS: browser with 24 large cookies (~84KB) loads app and session API and reloads; cookies retained; no JS errors
