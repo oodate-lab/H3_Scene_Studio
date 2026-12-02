@@ -1,4 +1,4 @@
-# H3 Scene Studio 1.5.1
+# H3 Scene Studio 
 
 MiniMax H3 / ComfyUI向け、Windows用ローカル動画制作アプリです。
 
