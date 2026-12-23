@@ -152,7 +152,7 @@ test("HTTP batch executes sequentially, uses actual extracted last frame, writes
     imageCatalog: [{...asset,assetId:asset.id,role:"character",characters:["A"]}],
     settings,
     workflows: { ref: workflow(), base: workflow("base") },
-    srt: "1\n00:00:03,000 --> 00:00:05,000\nふぐの夜\n",
+    srt: "1\n00:00:03,000 --> 00:00:05,000\n雨上がり\n",
   };
   const check = await post("preflight-run", payload);
   assert.equal(check.report[1].kind, "base");
@@ -188,7 +188,7 @@ test("HTTP batch executes sequentially, uses actual extracted last frame, writes
     await fetch(base + `/api/runs/${result.id}/clip_02.srt`)
   ).text();
   assert.ok(srt.includes("00:00:00,000 --> 00:00:01,000"));
-  assert.ok(srt.includes("ふぐの夜"));
+  assert.ok(srt.includes("雨上がり"));
   const range = await fetch(base + `/api/runs/${result.id}/clip_01.mp4`, {
     headers: { Range: "bytes=0-99" },
   });

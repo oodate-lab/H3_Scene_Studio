@@ -118,7 +118,7 @@ export async function createApp({
         );
       }
       if (route === "/api/session")
-        return json(res, { token, version: "1.5.1" });
+        return json(res, { token, version: "1.5.2" });
       if (route === "/api/status")
         return json(res, { ...runner.state, busy: runner.busy, planner });
       if (route === "/api/events") {

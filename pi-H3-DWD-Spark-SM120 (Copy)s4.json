@@ -87,7 +87,7 @@
   },
   "10": {
     "inputs": {
-      "noise_seed": 306678482154712
+      "noise_seed": 42
     },
     "class_type": "RandomNoise",
     "_meta": {
@@ -246,7 +246,7 @@
   },
   "41": {
     "inputs": {
-      "prompt": "",
+      "prompt": "A paper boat from <Picture 1> drifts along a quiet canal after rain.",
       "width": [
         "30",
         0
@@ -280,7 +280,7 @@
   },
   "42": {
     "inputs": {
-      "image": "HYCU3WVbkAAhTcy.jpg"
+      "image": "paper-boat.png"
     },
     "class_type": "LoadImage",
     "_meta": {

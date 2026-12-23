@@ -1,6 +1,41 @@
-# H3 Scene Studio 
+# H3 Scene Studio v1.5.2
 
-MiniMax H3 / ComfyUI向け、Windows用ローカル動画制作アプリです。
+[English guide](README.en.md) · [作品サンプル](examples/作品サンプル.json) · [MIT License](LICENSE)
+
+WindowsでMiniMax H3の動画をシーンごとに作るローカルアプリです。Codex CLIで画像から構成案を作り、参照画像とプロンプトを調整してComfyUIへ順番に送信できます。アニメとMVに対応し、FFmpegで動画を仕上げます。
+
+## 最初の動画を作る
+
+1. GitHubの **Code → Download ZIP** から取得して展開します。Node.js 22以上とFFmpeg・FFprobeをPATHに登録してください。アプリ本体の依存パッケージのインストールは不要です。
+2. ComfyUIを起動します。使用するワークフローに必要なモデルとカスタムノードを準備してください。
+3. `start_windows.bat` を実行し、[Studio](http://127.0.0.1:3030) の「生成環境」でComfyUIの接続を確認します。既定の接続先は `http://127.0.0.1:8188` です。
+4. 「読込」で [作品サンプル.json](examples/作品サンプル.json) を開きます。「雨上がりの紙舟」は各5秒の2シーンです。「生成環境」→「参照画像から生成」に下表のJSONを指定します。
+5. 手元の紙舟や橋の画像を登録し、各シーンに参照画像を割り当てます。「生成前チェック」で接続と割り当てを確認し、「選択シーンを生成」を押します。
+
+| Ref2VAワークフロー | 用途 |
+| --- | --- |
+| [pi-H3-DWD](<pi-H3-DWD (Copy)0.5.json>) | BlockSparseAttentionを使う構成。プロンプトはノード44、保存先は15です。 |
+| [pi-H3-DWD Spark SM120](<pi-H3-DWD-Spark-SM120 (Copy)s4.json>) | MiniMaxH3SparkAttentionSM120を導入した環境向け。プロンプトはノード41、保存先は15です。 |
+
+どちらもAPI形式です。Studioがシーンごとに画像、プロンプト、尺、Seed、出力先を設定します。ComfyUIで直接使う場合はLoadImageを手元の画像に変更してください。モデル名やアダプター名は環境に合わせてください。開始・終了フレームを指定する場合は、別途FL2VAワークフローを用意します。通常形式でサブグラフを含む場合はComfyUIからAPI形式で書き出してください。
+
+## Codex CLIで構成を作る
+
+PowerShellで次を実行し、自分のアカウントでログインしてください。
+
+```powershell
+npm install -g @openai/codex
+codex login
+codex --version
+```
+
+「生成環境」でCodexの検出を確認します。PATH上のnpm版codex.cmdに対応しています。独自にインストールした場合はcodex.exeのフルパスを指定してください。
+
+## データと共有
+
+- 「AI構成」を使うと画像と構想文をCodex CLIが使用するモデルへ送信します。認証は利用者のCLIが担当します。
+- Studioは127.0.0.1で待ち受けます。既定の保存先 `data/` には設定、素材、生成履歴が入ります。`H3_DATA_DIR` で変更した場合も、共有するソースの外に保存してください。
+- 「プロジェクト保存」で画像や音声を含むJSONが作られます。共有前にファイル名・プロンプト・埋め込み素材を確認してください。
 
 ## 通常の使い方
 
@@ -17,25 +52,6 @@ MiniMax H3 / ComfyUI向け、Windows用ローカル動画制作アプリです�
 
 「参照先が削除されています」と出た場合、リセットで古い参照・固定情報を取り除き、画像の登録から構成を作り直せます。参照エラーの原因そのものを修正する変更ではありません。
 
-## 初回セットアップ
-
-1. ZIPを普通のフォルダーに展開します。
-2. Node.js 22以上、FFmpeg、FFprobeを用意し、PATHに登録します。
-3. Codex CLIを準備してログインします。
-
-```powershell
-npm install -g @openai/codex
-codex login
-codex --version
-```
-
-4. `start_windows.bat` をダブルクリック。`http://127.0.0.1:3030` が開きます。
-5. 「生成環境」でCodex検出とComfyUI接続を確認し、使用中のRef2VA・FL2VAのAPI形式または通常形式のワークフローを読み込みます。ComfyUIの既定URLは `http://127.0.0.1:8188`。
-
-このZIPにComfyUI本体・H3モデルは含まれません。アプリにnpm依存はなく、npm installは不要です。Codexモデル欄は空欄ならCLI既定設定を使います。アプリはAPIキーを収集せず、CLIの認証を使用します。画像と構想はCLIが使用するモデルに渡ります。
-
-PATH上のnpm版codex.cmdにも対応します。独自の.cmdラッパーには非対応です。その場合はcodex.exeのフルパスを指定してください。
-
 ## 自動処理と手動調整
 
 - 画像読込では登録のみ行い、AI処理は「AI構成」に集約します。読込直後に別の分析ジョブを開始してボタンを塞ぐことはありません。
@@ -46,8 +62,10 @@ PATH上のnpm版codex.cmdにも対応します。独自の.cmdラッパーには
 - 手動編集と「分析だけをやり直す」は任意の詳細操作です。情報が不確実な画像は要確認として扱い、別の人物・場所の画像や古い最終フレームへのフォールバックは行いません。
 - 前シーンの最終フレーム継承は独立設定です。新規シーンはOFFで作成し、既存のON設定は保持します。場所・人物が変わる継承には確認が必要です。
 
-## 検証
+## テストとライセンス
 
-`test_windows.bat` または `npm test`。今回の実行結果・限界は `docs/検証結果.md`、仕様は `docs/改訂仕様.md` にあります。
+`test_windows.bat` または `npm test` でテストします。FFmpeg・FFprobeが必要です。ComfyUIとCodexの連携テストには模擬環境を使用します。Windowsでは一部のPOSIX専用テストをスキップします。
 
+[仕様](docs/改訂仕様.md) · [過去の検証記録](docs/検証結果.md)
 
+本アプリのコードには[MITライセンス](LICENSE)を適用します。外部モデル、カスタムノード、各ツールにはそれぞれの利用条件が適用されます。

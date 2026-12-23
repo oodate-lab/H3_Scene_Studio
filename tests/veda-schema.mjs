@@ -1,4 +1,4 @@
-// Simulated /object_info for the supplied UI file. Live installation remains authoritative.
+// Simulated /object_info for the synthetic UI fixture. Live installation remains authoritative.
 export function vedaInfo(ui){
  const info={};
  const widgets={SaveVideo:['filename_prefix','format','codec'],ResolutionSelector:['aspect_ratio','megapixels','multiple'],VAELoader:['vae_name'],KSamplerSelect:['sampler_name'],BasicScheduler:['scheduler','steps','denoise'],UNETLoader:['unet_name','weight_dtype'],CLIPLoader:['clip_name','type','device'],RandomNoise:['noise_seed'],CreateVideo:['fps','bit_depth'],ComfyMathExpression:['expression'],PrimitiveFloat:['value'],MiniMaxH3ReferenceToVideo:['prompt','width','height','length','resize_mode'],LoadImage:['image'],PrimitiveStringMultiline:['value'],ComfySwitchNode:['switch'],PrimitiveInt:['value'],LoraLoaderModelOnly:['lora_name','strength_model'],PrimitiveBoolean:['value'],VedaSparseAttention:['predictor','query_tile','key_tile','start','end','enabled']};
